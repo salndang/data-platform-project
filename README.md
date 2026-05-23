@@ -1,4 +1,4 @@
-# BBH — Reporting Data Warehouse
+# Reporting Data Warehouse
 
 **Platform:** Azure SQL Database 
 
