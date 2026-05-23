@@ -1,0 +1,15 @@
+-- =============================================
+-- Object:      gold.etl_build_gold_mart_project_department
+-- Description: Builds gold.mart_project_department.
+--              Grain: one row per project + department.
+--
+--              Stream A: sold metrics from fact_sold_time
+--              Stream B: actual metrics from fact_timesheet_entry
+--
+--              Joined with FULL OUTER JOIN so departments
+--              with only sold or only actual data are retained.
+--
+--              Derived measures computed after joining streams.
+--              Pattern: delete-before-insert for idempotency.
+-- =============================================
+

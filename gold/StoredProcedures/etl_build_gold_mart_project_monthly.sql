@@ -1,0 +1,19 @@
+-- =============================================
+-- Object:      gold.etl_build_gold_mart_project_monthly
+-- Description: Builds gold.mart_project_monthly.
+--              Grain: one row per project + department + month.
+--
+--              Stream A distributes sold hours and revenue across
+--              months proportionally using working days within
+--              each project's start and due date range.
+--
+--              Stream B aggregates actual timesheet hours and
+--              burnt fee by project, department, and month.
+--
+--              The two streams are joined using a FULL OUTER JOIN
+--              so months with only sold data or only timesheet
+--              data are both captured.
+--
+--              Pattern: delete-before-insert for idempotency.
+-- =============================================
+
